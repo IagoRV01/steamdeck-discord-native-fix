@@ -1,0 +1,14 @@
+[Unit]
+Description=Native Discord background service in SteamOS Gaming Mode
+BindsTo=gamescope-session.target
+After=gamescope-session.service
+PartOf=gamescope-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/discord/start-gamemode.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=gamescope-session.target
